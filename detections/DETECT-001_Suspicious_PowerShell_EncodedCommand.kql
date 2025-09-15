@@ -1,0 +1,6 @@
+// Detect PowerShell with encoded or LOLBAS patterns
+DeviceProcessEvents
+| where FileName =~ "powershell.exe"
+| where ProcessCommandLine has "-EncodedCommand"
+   or ProcessCommandLine has_any ("FromBase64String","IEX","Invoke-WebRequest","Net.WebClient")
+| project TimeGenerated, DeviceName, AccountName, InitiatingProcessAccountUpn, ProcessCommandLine
